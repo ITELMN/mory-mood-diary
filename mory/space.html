@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>晴雨手记 · 五种心情</title>
 <link rel="stylesheet" href="journal.css">
-<script src="/mory-sdk.js"></script>
+<script>
+// The independent read-only preview has no Mory host.
+if (window.parent !== window) {
+  const sdk = document.createElement("script");
+  sdk.src = "/mory-sdk.js";
+  sdk.async = false;
+  document.head.append(sdk);
+}
+</script>
 <script defer src="landscape.js"></script>
 <script defer src="journal.js"></script>
 </head>
