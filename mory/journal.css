@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+:root{--paper:#fff7e8;--ink:#402c23;--accent:#ad5028;--rule:color-mix(in srgb,var(--ink) 20%,transparent);--serif:"Songti SC",STSong,"Noto Serif CJK SC","SimSun",serif}
+body,figure,h1,h2,p{margin:0}
+body,dialog{background:var(--paper);color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;transition:background .5s,color .5s}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+main{--gutter:clamp(36px,5.8vw,140px);display:grid;min-height:100vh;min-height:100dvh;grid-template-columns:49% 51%;grid-template-rows:auto 1fr}
+header,section{padding-inline:var(--gutter)}
+header,.brand,.when,.turn,.caption,.top{display:flex;align-items:center}
+header,.top{justify-content:space-between}
+header{padding-top:clamp(25px,5vh,76px)}
+.brand{font:700 21px var(--serif);letter-spacing:.12em;gap:11px}
+.brand svg{width:37px;color:var(--accent)}
+#open{font-size:14px;letter-spacing:.06em}
+#open:hover,#close:hover{color:var(--accent)}
+figure{position:sticky;top:0;height:100vh;height:100dvh;grid-column:2;grid-row:1/3;overflow:hidden;touch-action:pan-y}
+canvas{display:block;width:100%;height:100%}
+.turn{position:absolute;bottom:5.6%;right:8%;gap:20px;color:#fff}
+.turn button{width:44px;height:44px;border:1px solid #ffffff91;border-radius:50%;transition:background .2s}
+.turn button:hover{background:#ffffff30}
+#folio{font:17px Georgia,serif;letter-spacing:.11em}
+section{display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(36px,6vh,86px) clamp(32px,7vh,112px);gap:46px}
+article{margin-block:auto}
+.when{gap:15px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent)}
+#weather{padding-left:15px;border-left:1px solid var(--rule);line-height:1.1}
+h1{font:700 clamp(31px,3vw,62px)/1.36 var(--serif);letter-spacing:.045em;margin:20px 0 30px}
+#prose{font:clamp(16px,1.25vw,24px)/2.12 var(--serif);letter-spacing:.035em;max-width:31em}
+p+p{margin-top:1em}
+.caption{font-size:13px;letter-spacing:.12em;gap:17px;opacity:.78}
+.caption span{height:1px;flex:1;background:var(--rule)}
+nav{display:flex;gap:clamp(15px,2.25vw,56px);margin-top:24px}
+nav button{flex-direction:column;gap:9px;min-width:44px;font-size:13px;letter-spacing:.06em}
+nav svg{height:clamp(36px,3.1vw,57px);width:auto;stroke:#382e28;stroke-width:1.8;transition:transform .2s;border-radius:50%}
+nav button:hover svg{transform:translateY(-3px)}
+nav [aria-pressed=true] svg{outline:1.5px solid var(--accent);outline-offset:4px}
+nav [aria-pressed=true]{color:var(--accent);font-weight:bold}
+dialog{border:0;border-radius:18px;width:min(430px,90vw);padding:24px 30px 30px}
+dialog::backdrop{background:#1c1a1766}
+h2{font:700 23px var(--serif)}
+#close{width:40px}
+#pages{margin:14px 0 24px}
+#pages button{width:100%;justify-content:start;text-align:left;gap:15px;border-bottom:1px solid var(--rule);padding-block:17px}
+#pages svg{width:28px;height:28px;stroke:#382e28}
+#pages button:hover,#pages [aria-current=true]{color:var(--accent);font-weight:bold}
+#pages span{margin-left:auto;font:14px Georgia}
+small{opacity:.75}
+@media(max-width:850px){
+main{display:flex;flex-direction:column;--gutter:7vw}
+header{padding:12px 75px 12px var(--gutter)}
+.brand{font-size:18px;gap:7px}
+.brand svg{width:30px}
+figure{position:relative;width:100%;height:clamp(190px,32svh,340px)}
+.turn{bottom:13px;right:6%;gap:12px}
+.turn button{min-height:36px;height:36px;width:36px}
+#folio{font-size:14px}
+section{padding-block:27px 35px;gap:32px;flex:1}
+h1{font-size:clamp(26px,6.9vw,36px);margin:10px 0 14px}
+#prose{font-size:16px;line-height:1.88;max-width:none}
+p+p{margin-top:.65em}
+.when{font-size:13px}
+nav{justify-content:space-between;margin-top:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

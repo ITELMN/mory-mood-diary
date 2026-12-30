@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴雨手记 · 五种心情</title>
+<link rel="stylesheet" href="journal.css">
+<script src="/mory-sdk.js"></script>
+<script defer src="landscape.js"></script>
+<script defer src="journal.js"></script>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 42 40" aria-hidden="true"><circle cx="20" cy="15" r="12" fill="currentColor"/><path d="M2 22q9-5 18 0t19 0M2 28q9-5 18 0t19 0M7 34q7-3 14 0t13 0" fill="none" stroke="var(--paper)" stroke-width="5"/><path d="M2 23q9-5 18 0t19 0M2 29q9-5 18 0t19 0M8 35q6-3 13 0t12 0" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>晴雨手记</div>
+<button id="open" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>目录</button>
+</header>
+<figure aria-label="随心情变色的山水插画">
+<canvas id="scene"></canvas>
+<div class="turn">
+<button id="prev" aria-label="上一篇"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<span id="folio"></span>
+<button id="next" aria-label="下一篇"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div>
+</figure>
+<section>
+<article aria-live="polite" aria-atomic="true">
+<div class="when"><time></time><span id="weather"></span></div>
+<h1></h1>
+<div id="prose"></div>
+</article>
+<footer>
+<div class="caption">选一种心情<span></span></div>
+<nav aria-label="切换心情"></nav>
+</footer>
+</section>
+</main>
+<dialog aria-labelledby="contents"><div class="top"><h2 id="contents">日记目录</h2><button id="close" aria-label="关闭目录"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+<div id="pages"></div><small>公开试读 · 共五篇，使用 ← → 翻页</small></dialog>
+</body></html>
